@@ -96,6 +96,7 @@
 		)
 		(capping no)
 		(filling no)
+		(zone_defaults)
 		(aux_axis_origin 55 145)
 		(grid_origin 209.7 55.63)
 		(pcbplotparams
@@ -208,29 +209,6 @@
 		(path "/f5d95d39-db57-44ce-93c6-d51573a2d92c")
 		(sheetname "/TEMPLATE/")
 		(sheetfile "TEMPLATE.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "a1" "a2" "a3" "a4" "a5" "a6" "a7" "a8" "a9" "a10" "a11" "a12"
-					"a13" "a14" "a15" "a16" "a17" "a18" "a19" "a20" "a21" "a22" "a23" "a24"
-					"a25" "a26" "a27" "a28" "a29" "a30" "a31" "a32"
-				)
-			)
-			(unit
-				(name "B")
-				(pins "b1" "b2" "b3" "b4" "b5" "b6" "b7" "b8" "b9" "b10" "b11" "b12"
-					"b13" "b14" "b15" "b16" "b17" "b18" "b19" "b20" "b21" "b22" "b23" "b24"
-					"b25" "b26" "b27" "b28" "b29" "b30" "b31" "b32"
-				)
-			)
-			(unit
-				(name "C")
-				(pins "c1" "c2" "c3" "c4" "c5" "c6" "c7" "c8" "c9" "c10" "c11" "c12"
-					"c13" "c14" "c15" "c16" "c17" "c18" "c19" "c20" "c21" "c22" "c23" "c24"
-					"c25" "c26" "c27" "c28" "c29" "c30" "c31" "c32"
-				)
-			)
-		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2088,12 +2066,6 @@
 		(path "/39348f2f-d713-4969-a8d1-044ff9547262")
 		(sheetname "/TEMPLATE/")
 		(sheetfile "TEMPLATE.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins)
-			)
-		)
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -2180,67 +2152,6 @@
 			(drill 2.7)
 			(layers "*.Cu")
 			(uuid "faa4a69e-47cb-437e-b490-606014f8632c")
-		)
-		(zone
-			(layer "F.Cu")
-			(uuid "77f6feca-5648-4755-a6e3-9c50c9dfa573")
-			(hatch edge 0.5)
-			(connect_pads
-				(clearance 0)
-			)
-			(min_thickness 0.25)
-			(keepout
-				(tracks not_allowed)
-				(vias not_allowed)
-				(pads allowed)
-				(copperpour allowed)
-				(footprints allowed)
-			)
-			(placement
-				(enabled no)
-				(sheetname "")
-			)
-			(fill
-				(thermal_gap 0.5)
-				(thermal_bridge_width 0.5)
-				(island_removal_mode 0)
-			)
-			(polygon
-				(pts
-					(xy 55 45) (xy 58.5 45) (xy 58.5 48) (xy 61.5 48) (xy 62 48.5) (xy 62 52) (xy 60.75 54.5) (xy 55 54.5)
-				)
-			)
-		)
-		(zone
-			(layer "F.Cu")
-			(uuid "904f297a-e4ad-4864-8827-4dcd3801dec6")
-			(hatch edge 0.5)
-			(connect_pads
-				(clearance 0)
-			)
-			(min_thickness 0.25)
-			(keepout
-				(tracks not_allowed)
-				(vias not_allowed)
-				(pads allowed)
-				(copperpour allowed)
-				(footprints allowed)
-			)
-			(placement
-				(enabled no)
-				(sheetname "")
-			)
-			(fill
-				(thermal_gap 0.5)
-				(thermal_bridge_width 0.5)
-				(island_removal_mode 0)
-			)
-			(polygon
-				(pts
-					(xy 55 135.5) (xy 60.75 135.5) (xy 62 138) (xy 62 141.5) (xy 61.5 142) (xy 58.5 142) (xy 58.5 145)
-					(xy 55 145)
-				)
-			)
 		)
 		(embedded_fonts no)
 		(model "${FORMANTKO_3DMODEL_DIR}/60807011.stp"
