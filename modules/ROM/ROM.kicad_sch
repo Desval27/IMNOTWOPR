@@ -18746,7 +18746,7 @@
 				)
 			)
 		)
-		(property "Value" "PAGE SEL"
+		(property "Value" "ROM LOCATION"
 			(at 127 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -1,5 +1,5 @@
 {
-    "cmake.sourceDirectory": "/home/desval27/diy/IMNOTWOPR/src/joshua",
+    "cmake.sourceDirectory": "C:/msys64/home/pb91040/diy/IMNOTWOPR/lightman/build/pico/_deps/picotool-src/lib/nlohmann_json",
     "cSpell.words": [
         "Digikey",
         "Eurocards",

@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 1.27 -3.96 0)
 		(layer "F.SilkS")
-		(uuid "5fcdea55-f9ff-4a37-b40f-fbc9dce3d44e")
+		(uuid "d6bf01dd-966a-4b4b-8547-86c4fbf3afd5")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "LED_G_D5.0mm"
 		(at 1.27 3.96 0)
 		(layer "F.Fab")
-		(uuid "776a7986-cad3-4fdd-a2e7-596015cba735")
+		(uuid "1d557633-9bc1-4077-9011-e41b713af79e")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "78efd669-6932-40d2-b6cb-2540b14c322d")
+		(uuid "3c8be140-4150-4327-bc46-f8b47ccdd993")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "a6f9787a-bdde-486f-8c4c-c83618cc59c0")
+		(uuid "5c3627e8-3b41-4762-81c2-0ff69588cea2")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -53,7 +53,7 @@
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "3ab860fc-e0c4-4f54-b0d3-359698e3c7da")
+		(uuid "85b73fb0-12d9-43f2-8a3d-acf71b6fcf19")
 		(effects
 			(font
 				(size 1 1)
@@ -71,7 +71,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "d665267b-a979-4703-8959-214bd1ba5576")
+		(uuid "6eee4e6d-5671-49ec-93d3-707390741c63")
 	)
 	(fp_arc
 		(start -1.29 -1.54483)
@@ -82,7 +82,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "df171e63-c0aa-4287-b0ea-95632046c8cb")
+		(uuid "1eb61311-c0d4-457f-bc55-e1343d61a57d")
 	)
 	(fp_arc
 		(start 4.26 0)
@@ -93,7 +93,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "abe7c532-2a85-4a53-b961-65fad15ebb3e")
+		(uuid "2895fc9a-a007-4669-8a21-3e9955814605")
 	)
 	(fp_circle
 		(center 1.27 0)
@@ -104,7 +104,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "276b3c37-1f4c-432c-ba31-ff9097ab6f94")
+		(uuid "9cf532fe-e10c-463a-be65-c0f6c24d881d")
 	)
 	(fp_rect
 		(start -1.94 -3.21)
@@ -115,7 +115,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "f4e64f68-f790-43cf-a819-084203ac7d0a")
+		(uuid "26ba42c8-9938-4345-aed1-fb35d2babeb1")
 	)
 	(fp_line
 		(start -1.23 -1.469694)
@@ -125,7 +125,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "1315ab5b-a22e-4403-b928-09e5239c7508")
+		(uuid "c9fa8582-af03-4ced-a748-02cd3c9a72d2")
 	)
 	(fp_arc
 		(start -1.23 -1.469694)
@@ -136,7 +136,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "d0308659-f4aa-4aaf-b109-7e584d0b2cc0")
+		(uuid "94acffc0-65af-4f08-ba0b-a78a7552d170")
 	)
 	(fp_circle
 		(center 1.27 0)
@@ -147,16 +147,16 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "e05d8fa5-d5a7-4324-bfb5-7dc97377b2c6")
+		(uuid "9b741587-e7c0-4eca-a63e-4dcf179ff9b1")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 1.27 0 0)
 		(layer "F.Fab")
-		(uuid "a9b7ea2c-f6a1-4e2e-a5c5-0ba3213f3143")
+		(uuid "9d6044c8-a88b-4766-8fc5-be430913c90e")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -164,7 +164,7 @@
 		(at 1.27 0)
 		(size 2)
 		(layer "F.Fab")
-		(uuid "18cdfff2-12d5-4dc8-9d6f-541c0c6268c9")
+		(uuid "91d2f2d7-038a-4bfa-97d8-382aea54f044")
 	)
 	(pad "1" thru_hole rect
 		(at 0 0)
@@ -172,7 +172,7 @@
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "14d0f837-4a84-4264-b95d-accd03651723")
+		(uuid "cd44c3c8-35a7-48e2-b974-94abd0d871f5")
 	)
 	(pad "2" thru_hole circle
 		(at 2.54 0)
@@ -180,7 +180,7 @@
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "c9ea4b74-1b37-48a9-a48e-5a9fdd885658")
+		(uuid "894ab215-03a7-4fa7-ad80-c3c0dae234c4")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/LED_THT.3dshapes/LED_D5.0mm_Green.step"

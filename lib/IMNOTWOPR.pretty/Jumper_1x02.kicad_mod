@@ -8,20 +8,22 @@
 	(property "Reference" "REF**"
 		(at 0 -2.38 0)
 		(layer "F.SilkS")
-		(uuid "7aa4a2f6-37ac-4dda-be68-d4802c6838b2")
+		(uuid "e096c285-0154-4731-91db-ee77ac960c8c")
 		(effects
 			(font
 				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
 	(property "Value" "Jumper_1x02"
 		(at 0 4.92 0)
 		(layer "F.SilkS")
-		(uuid "ca8dcaff-f5b0-4051-ac11-d99e35398566")
+		(uuid "dbf1545c-ad10-4ef7-80d2-57981bd32824")
 		(effects
 			(font
 				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -29,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "fb62374e-4b14-4ab1-a2ef-ada7e783007a")
+		(uuid "305dbfb5-43a3-4f60-ab18-c71ca6e93eb2")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "399dfb7a-827d-4414-88ab-99149139ff80")
+		(uuid "9a6a62c2-ace4-48aa-8c73-0cb509983efa")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51,7 +53,7 @@
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "c50405dd-427a-4348-a4f4-6059ec94ea8d")
+		(uuid "c1c9122a-5930-4216-9222-c6209dc0a8de")
 		(effects
 			(font
 				(size 1 1)
@@ -69,7 +71,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "ed07cf90-764a-4d79-8972-677730c4c323")
+		(uuid "40ab4038-1d19-470a-863b-30f0ccb9bd82")
 	)
 	(fp_line
 		(start -1.38 0)
@@ -79,7 +81,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "5f69e9a4-e546-40c8-a5e3-6249ea4c0e11")
+		(uuid "4d5dc362-f010-4ae0-9b77-40ebd9416dd8")
 	)
 	(fp_line
 		(start -1.38 1.27)
@@ -89,7 +91,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "dbe07aaa-32ce-443f-be7d-9718e86ef408")
+		(uuid "19e27556-f378-4971-9f98-52ecafbf0746")
 	)
 	(fp_line
 		(start -1.38 1.27)
@@ -99,7 +101,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "1c474eb9-5933-4ecd-83cb-492b8f05b61f")
+		(uuid "4725fd1a-d769-481f-8e6e-1e355bcde5d7")
 	)
 	(fp_line
 		(start -1.38 3.92)
@@ -109,7 +111,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "860deb63-b28e-49e3-960d-463c3909dd46")
+		(uuid "e5cd905b-118a-4bb6-a02f-ad8619d8f5c4")
 	)
 	(fp_line
 		(start 1.38 1.27)
@@ -119,7 +121,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "c8284fa4-a2d5-405c-b84c-aa25f54c52eb")
+		(uuid "56281a7a-fb92-4bb9-8913-da7e34032969")
 	)
 	(fp_rect
 		(start -1.77 -1.77)
@@ -130,7 +132,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "a3963a97-70e8-40d1-9c5a-cacebb47589e")
+		(uuid "c22cb036-5650-48f2-9a35-38700bd636ed")
 	)
 	(fp_line
 		(start -1.27 -0.635)
@@ -140,7 +142,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "372a1021-c74d-4c70-b582-e1402801e3f3")
+		(uuid "b0de0117-b4ae-4ef7-9773-486edcdac5a2")
 	)
 	(fp_line
 		(start -1.27 3.81)
@@ -150,7 +152,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "ded033cc-1581-4519-b28d-31da11c21d54")
+		(uuid "31bdb661-c6c3-40e7-9213-1506e7414eda")
 	)
 	(fp_line
 		(start -0.635 -1.27)
@@ -160,7 +162,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "56d29ab0-081f-49d4-aa1d-ad96e3ad7f84")
+		(uuid "a772f88f-b654-4bdb-8845-1ea85ef452ad")
 	)
 	(fp_line
 		(start 1.27 -1.27)
@@ -170,7 +172,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "a11bb294-5c40-44e9-9c34-1d0e9d47ab61")
+		(uuid "7cf8f9b9-42dd-4fc3-9121-a3d734ace59d")
 	)
 	(fp_line
 		(start 1.27 3.81)
@@ -180,12 +182,12 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "c2df7509-b013-45d6-96bc-4d192b35d7bb")
+		(uuid "62b83991-9a99-44ab-b083-a8103d0e1b66")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 1.27 90)
 		(layer "F.Fab")
-		(uuid "5b5698ff-ae84-4e15-963f-70a39920a93d")
+		(uuid "8bfce513-e3be-46ec-b315-d3cda649b1fa")
 		(effects
 			(font
 				(size 1 1)
@@ -199,7 +201,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "907ada0b-5bab-449e-953a-38031187e291")
+		(uuid "ecaab99f-b636-4b62-bee0-5a4abe58f1fb")
 	)
 	(pad "2" thru_hole circle
 		(at 0 2.54)
@@ -207,7 +209,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "22c45db7-db7c-43d5-987b-6a79b1bc4f9e")
+		(uuid "159c7d4e-a1a3-4bcc-817e-b23ae6d1c356")
 	)
 	(embedded_fonts no)
 	(model "${FORMANTKO_3DMODEL_DIR}/Jumper2.step"

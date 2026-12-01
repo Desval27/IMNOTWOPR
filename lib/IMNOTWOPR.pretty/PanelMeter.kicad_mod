@@ -8,7 +8,7 @@
 		(unlocked yes)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "1d94cba5-28a5-4424-9004-d24e1e97a06d")
+		(uuid "e9cc7505-9e49-45fd-8830-106c7a427229")
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -20,11 +20,11 @@
 		(at 0 -1 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "df2558d1-0415-431a-8636-9c08e67f11e2")
+		(uuid "e8bf6893-ab64-4db0-b554-566b96b94f3a")
 		(effects
 			(font
-				(size 1.016 1.016)
-				(thickness 0.1524)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -33,7 +33,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "18f35a5f-be22-4313-a4e1-05dc1cb17236")
+		(uuid "c973fb61-e81a-4fb1-8e05-515fc666c54d")
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -46,7 +46,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "d8f6bf2b-e58a-4359-8545-3ce36bb4d95c")
+		(uuid "b4ea549b-a06b-40a3-8406-f21b21c92958")
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -65,7 +65,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "698cf77e-ebf9-45bd-8ae0-dd5c8fa5a06a")
+		(uuid "412a7c30-f754-467f-a94a-1f5cd9e50a0a")
 	)
 	(fp_rect
 		(start -16.5 -5.5)
@@ -76,17 +76,17 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "064bc45c-19c5-4a50-a1a3-fc81ffe5f20d")
+		(uuid "f7f6ebfb-c300-4034-93d3-89c37bf239c5")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 1 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "5a934645-1483-4904-bc91-757072cef96a")
+		(uuid "6c6285bf-0a4a-4f04-bc26-fa87f2cbcd15")
 		(effects
 			(font
-				(size 1.016 1.016)
-				(thickness 0.1524)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -95,14 +95,14 @@
 		(size 2.1 2.1)
 		(drill 2.1)
 		(layers "*.Cu" "*.Mask")
-		(uuid "31f5009b-ed27-43eb-a55c-fcacec560720")
+		(uuid "4758ff88-3ae2-4ee3-a617-1f06e4aed5db")
 	)
 	(pad "" np_thru_hole circle
 		(at 13 0)
 		(size 2.1 2.1)
 		(drill 2.1)
 		(layers "*.Cu" "*.Mask")
-		(uuid "4ea14303-8921-46f9-91d3-af4fab682ac7")
+		(uuid "90c597fb-1bd4-407b-a594-3d0dd91f6b9c")
 	)
 	(embedded_fonts no)
 )

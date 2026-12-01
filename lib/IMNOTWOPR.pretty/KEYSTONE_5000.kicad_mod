@@ -6,10 +6,10 @@
 	(property "Reference" "REF**"
 		(at 0.032 -2.2064 0)
 		(layer "F.SilkS")
-		(uuid "f9c705a8-ff9d-475f-9d0b-f9d1f4669271")
+		(uuid "0976d51d-5521-49b4-818f-c55fcb9c04c9")
 		(effects
 			(font
-				(size 0.64 0.64)
+				(size 1 1)
 				(thickness 0.15)
 			)
 		)
@@ -17,10 +17,10 @@
 	(property "Value" "KEYSTONE_5000"
 		(at 0 2.2064 0)
 		(layer "F.Fab")
-		(uuid "8b314b79-3097-4243-ab57-602caed87e00")
+		(uuid "f46809a2-4456-4462-ac80-f8fbfd250654")
 		(effects
 			(font
-				(size 0.64 0.64)
+				(size 1 1)
 				(thickness 0.15)
 			)
 		)
@@ -29,7 +29,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "f4199cf1-3bc1-4378-b512-f9571c643e85")
+		(uuid "94871e88-0d84-4ec2-81ed-e0254c407861")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +40,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "8dc5e9ef-45c9-4a0b-a2ba-0f35887d4f19")
+		(uuid "82f02a08-b2c7-4ff4-a0ff-cca0bc89ab32")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -58,7 +58,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "4189a85d-d39b-4ed7-b547-6b7085256ac5")
+		(uuid "7efcbe12-2bfc-47d5-826f-2a49476b4aeb")
 	)
 	(fp_circle
 		(center 0 0)
@@ -69,7 +69,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "74d17d23-4240-457f-b390-1dc8fbdf20bf")
+		(uuid "11f13814-9310-475a-bfb9-e542ab8e8e30")
 	)
 	(fp_circle
 		(center 0 0)
@@ -80,7 +80,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "a32489f7-1015-444d-8c55-7e5812b7aafd")
+		(uuid "494f2acd-59e9-41a7-911c-d9e2b4dcc287")
 	)
 	(pad "1" thru_hole circle
 		(at 0 0)
@@ -89,7 +89,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
-		(uuid "d0986668-5340-4aeb-a949-0f3f26773bf7")
+		(uuid "382d919b-ced4-4f95-bdc7-46a8e68e84ec")
 	)
 	(embedded_fonts no)
 	(model "${FORMANTKO_3DMODEL_DIR}/Keystone-5000.STEP"
