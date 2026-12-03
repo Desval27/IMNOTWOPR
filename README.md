@@ -45,6 +45,7 @@ All modules and panels are currently a work in progress and only a few have been
 - [XXX PCB](modules/XXX/README.md) Bus Terminator/Configuration Card
 - [GEN Panel](panels/GEN/README.md) Generic 4HP Panel
 - [Lightman serial terminal](lightman/README.md) - Pico RGB332 VGA/PS/2 serial terminal with VT100/VT52 firmware and on-device setup, including normal-text color selection. (Tested)
+- [Falken bus analyzer](falken/README.md) - Mega 2560 read-only, 64-line bus monitor with a VT100 dashboard over USB or RS-232; plain C++/PlatformIO, with a future injection roadmap. (Bench validation pending)
 
 ## Blue Sky Wants
 
