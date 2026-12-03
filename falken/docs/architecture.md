@@ -8,6 +8,16 @@ address and data octets each occupy a complete AVR port so their bits can be
 read together. AVR port ordering differs from Mega header ordering, which is
 why some groups run backwards along the headers.
 
+`FALKEN_MONITOR_IRQ` in `config.h` defaults to 1: PL0-PL7 decode the eight
+active-low IRQ sources and `Snapshot::address()` returns only A0-A15. Setting it
+to 0 restores A16-A23 on PL and 24-bit address decoding. The physical port reads
+and input configuration are identical; the harness, signal enumeration, decoder
+and display interpretation change. The dashboard identifies the harness and
+does not present unmonitored upper address bits as measured zeros. Individual
+IRQs follow the same snapshot timing as other inputs; they do not trigger
+capture or latch short pulses. Both modes retain 64 inputs and combined #IRQ.
+Host tests and the wiring checker validate both configurations.
+
 `analyzer.h` / `analyzer.cpp` contain the portable snapshot decoder, clock-change
 filter, key parser and VT100 renderer. `main.cpp` owns AVR pin setup, Timer1,
 UART, the RX queue and capture publication. Host tests exercise the portable

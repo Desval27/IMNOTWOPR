@@ -51,8 +51,9 @@ struct Snapshot
     bool asserted(Signal signal) const;
 
     /**
-     * @brief Assemble A0-A23 from the sampled PA, PC and PL octets.
-     * @return Raw 24-bit address, zero-extended to 32 bits.
+     * @brief Assemble the monitored address bits (PA/PC, plus PL in address mode).
+     * @return Raw 16-bit (IRQ mode) or 24-bit address, zero-extended to 32 bits.
+     * @note In IRQ mode the upper address is unmonitored, not known to be zero.
      */
     uint32_t address() const;
 

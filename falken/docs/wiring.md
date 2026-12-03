@@ -40,8 +40,9 @@ verify powered-off behavior for the chosen part. This threshold comes from the
 The firmware enables **no pull-ups** on bus inputs. Existing system termination
 and card drivers must establish levels. Do not add analyzer pull-ups just to make
 undriven signals look sensible: that changes the bus. The current CPU card leaves
-A16-A23 unconnected; establish required levels through the system configuration
-if a defined upper address is needed. Optional unwired analyzer inputs float and
+A16-A23 unconnected; in the optional address harness, establish required levels
+through the system configuration if a defined upper address is needed.
+Optional unwired analyzer inputs float and
 their displayed values are meaningless. There is no automatic connection sensing.
 
 ## Orientation and easily confused names
@@ -59,13 +60,25 @@ never to the Mega RESET pin. The analog headers are being used as digital inputs
 | --- | --- | --- | --- |
 | A0-A7 | b4-b11 | D22-D29 | PA0-PA7 |
 | A8-A15 | a4-a11 | D37 down to D30 | PC0-PC7 |
-| A16-A23 | a12-a19 | D49 down to D42 | PL0-PL7 |
+| #IRQ0-#IRQ7 (default) | b26-b29, a26-a29 | D49 down to D42 | PL0-PL7 |
+| A16-A23 (alternative build only) | a12-a19 | D49 down to D42 | PL0-PL7 |
 | D0-D7 | b16-b23 | analog A0-A7 / D54-D61 | PF0-PF7 |
 | PHI2 | b13 | D2 | PE4 |
 | #RESET, R#W, #VALID, #IRQ | b12, b14, b15, b24 | A8, A9, A10, A11 | PK0-PK3 |
 | #NMI, #HALT, READY, SYNC | b25, a25, c25, c26 | A12, A13, A14, A15 | PK4-PK7 |
 
-The [complete table](wiring-map.md) includes all remaining controls. `R#W` is a
+**Choose one PL0-PL7 row, matching the firmware.** The default USB/RS-232 builds
+use `FALKEN_MONITOR_IRQ=1` for individual IRQ sources. The `_addr24` builds use
+`FALKEN_MONITOR_IRQ=0` for the original upper-address harness. Combined `#IRQ`
+on b24 / D65 is monitored in either build.
+
+To convert the original harness, disconnect it with power removed and move only
+the DIN ends of the D49-D42 wires: a12-a15 become b26-b29 (#IRQ0-#IRQ3), and
+a16-a19 become a26-a29 (#IRQ4-#IRQ7), respectively. Retain the series resistors.
+Never connect both groups to these inputs. Continuity-check against the selected
+table before reconnecting; switching firmware alone does not switch the wiring.
+
+The [complete tables](wiring-map.md) include all remaining controls. `R#W` is a
 direction bit (1 read / 0 write); it is not an active-low enable. The three
 `#BANK` levels are shown independently without imposing a bank-number encoding.
 
@@ -75,7 +88,8 @@ direction bit (1 read / 0 write); it is not an active-low enable. The three
 - **D18/PD3 and D19/PD2:** USART1 for the RS-232 console.
 - **D13/PB7:** reserved because the onboard LED and bootloader may drive it.
 - **D4/PG5:** spare, left as an input; no v1 injection enable is assigned.
-- **#IRQ0-#IRQ7:** b26-b29 and a26-a29 are omitted; combined #IRQ is monitored.
+- **A16-A23:** a12-a19 are omitted in the default IRQ harness. The optional
+  address harness connects these and omits #IRQ0-#IRQ7 at b26-b29 and a26-a29.
 - **I2C_SCL/SDA:** c22/c23 are omitted. Mega D20/D21 already sense PWROK/BE;
   do not connect their SDA/SCL aliases to the backplane I2C bus or use an I2C shield.
 
@@ -91,31 +105,48 @@ reset/power isolation, use receive buffers rather than direct connections.
 
 ## USB console
 
-Load `mega2560_usb` and connect through the onboard USB port at **115200, 8N1**.
+Load `mega2560_usb` (or `mega2560_usb_addr24` for the address harness) and connect
+through the onboard USB port at **115200, 8N1**.
 The USB bridge already connects to USART0, so no UART jumper wires are required.
 Do not connect an external RS-232 receiver output to D0: it would share the line
 with the onboard USB bridge. The dedicated USART1 build avoids that contention.
 
 ## RS-232 console (including Lightman)
 
-Load `mega2560_rs232`. Use a **MAX3232 transceiver/module powered from the Mega's
+Load `mega2560_rs232` (or `mega2560_rs232_addr24` for the address harness).
+Use a **MAX3232 transceiver/module powered from the Mega's
 5 V**, with its logic ground connected to Mega GND. Select a module explicitly
 supporting a 5 V supply and follow its capacitor/decoupling requirements. A raw
 MAX3232 needs its charge-pump capacitors, not just VCC/GND connections. RS-232
 voltages must never reach Mega GPIO. See the
 [TI MAX3232 datasheet](https://www.ti.com/lit/ds/symlink/max3232.pdf).
 
-The following defines a **DCE female DE-9** connector on Falken, compatible with
-a straight-through cable to Lightman's DTE male DE-9:
+Falken uses a **DTE male DE-9** connector, matching the BLX schematic and
+Lightman's connector convention: pin 2 is RX, pin 3 is TX, and pin 5 is ground.
+Connect it to Lightman or another DTE terminal through an explicit **null-modem
+cable or adapter**. The TX/RX crossover belongs in that external cable/adapter;
+the board and connector harness retain standard DTE wiring.
 
 | Connection | Route |
 | --- | --- |
 | Mega D18 / PD3 / TX1 | MAX3232 T1IN (pin 11) |
-| MAX3232 T1OUT (pin 14) | Falken DE-9 pin 2, output to terminal RX |
-| Falken DE-9 pin 3, input from terminal TX | MAX3232 R1IN (pin 13) |
+| MAX3232 T1OUT (pin 14) | Falken DE-9 pin 3, TX output |
+| Falken DE-9 pin 2, RX input | MAX3232 R1IN (pin 13) |
 | MAX3232 R1OUT (pin 12) | Mega D19 / PD2 / RX1 |
 | Mega GND / transceiver GND (pin 15) | Falken DE-9 pin 5 |
 | Mega 5 V | MAX3232 VCC (pin 16) |
+
+The three-wire null-modem connection is:
+
+| Falken DTE male DE-9 | Terminal DTE DE-9 |
+| --- | --- |
+| Pin 3, TX output | Pin 2, RX input |
+| Pin 2, RX input | Pin 3, TX output |
+| Pin 5, ground | Pin 5, ground |
+
+For Lightman's male DE-9, use female connectors at both cable ends. Use one
+TX/RX crossover in the complete connection; a null-modem adapter plus a
+straight-through cable is equivalent to a null-modem cable.
 
 Pin numbers above refer to the standard 16-pin MAX3232 package; module silkscreen
 may name signals from the opposite endpoint's perspective. Check its schematic
@@ -126,8 +157,9 @@ RS-232 channels and DE-9 pins unconnected for this three-wire, no-handshake link
 Set the terminal to **9600 baud, 8 data bits, no parity, 1 stop bit, no flow
 control, local echo off, VT100, 80 columns**. Configure any terminal that requires
 modem-control inputs for a local/no-handshake connection; no RTS/CTS, DTR/DSR or
-XON/XOFF protocol is implemented. A terminal with a different connector or DCE
-wiring needs the appropriate adapter/crossover. Verify DE-9 molded pin numbers
+XON/XOFF protocol is implemented. A terminal with a different connector needs
+an adapter preserving the routes above; a DCE endpoint instead uses a
+straight-through connection. Verify DE-9 molded pin numbers
 from the actual mating side; solder-side drawings are mirrored.
 
 ## Sources and maintenance
@@ -136,5 +168,5 @@ Arduino's [official Mega pinout](https://docs.arduino.cc/resources/pinouts/A0000
 defines the header-to-port mapping. The [PlatformIO board definition](https://docs.platformio.org/en/latest/boards/atmelavr/megaatmega2560.html)
 identifies the `megaatmega2560` target. Bus assignments come from this repository's
 `doc/bus.md`; the firmware's `pins.def` defines the selected harness. Regenerate
-the full table with `python falken/tools/wiring.py --write`, and run without
-`--write` to validate it. This is a wiring specification, not a reviewed PCB.
+both full tables with `python falken/tools/wiring.py --write`, and run without
+`--write` to validate them. This is a wiring specification, not a reviewed PCB.

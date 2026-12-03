@@ -1,4 +1,5 @@
 // ID, bus label, DIN contact, AVR port, port bit, Mega digital pin, active low
+#include "config.h"
 PIN(A0, "A0", "b4", A, 0, 22, false)
 PIN(A1, "A1", "b5", A, 1, 23, false)
 PIN(A2, "A2", "b6", A, 2, 24, false)
@@ -15,6 +16,16 @@ PIN(A12, "A12", "a8", C, 4, 33, false)
 PIN(A13, "A13", "a9", C, 5, 32, false)
 PIN(A14, "A14", "a10", C, 6, 31, false)
 PIN(A15, "A15", "a11", C, 7, 30, false)
+#if FALKEN_MONITOR_IRQ
+PIN(IRQ0, "#IRQ0", "b26", L, 0, 49, true)
+PIN(IRQ1, "#IRQ1", "b27", L, 1, 48, true)
+PIN(IRQ2, "#IRQ2", "b28", L, 2, 47, true)
+PIN(IRQ3, "#IRQ3", "b29", L, 3, 46, true)
+PIN(IRQ4, "#IRQ4", "a26", L, 4, 45, true)
+PIN(IRQ5, "#IRQ5", "a27", L, 5, 44, true)
+PIN(IRQ6, "#IRQ6", "a28", L, 6, 43, true)
+PIN(IRQ7, "#IRQ7", "a29", L, 7, 42, true)
+#else
 PIN(A16, "A16", "a12", L, 0, 49, false)
 PIN(A17, "A17", "a13", L, 1, 48, false)
 PIN(A18, "A18", "a14", L, 2, 47, false)
@@ -23,6 +34,7 @@ PIN(A20, "A20", "a16", L, 4, 45, false)
 PIN(A21, "A21", "a17", L, 5, 44, false)
 PIN(A22, "A22", "a18", L, 6, 43, false)
 PIN(A23, "A23", "a19", L, 7, 42, false)
+#endif
 PIN(D0, "D0", "b16", F, 0, 54, false)
 PIN(D1, "D1", "b17", F, 1, 55, false)
 PIN(D2, "D2", "b18", F, 2, 56, false)

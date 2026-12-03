@@ -103,7 +103,25 @@ int main()
     set(s, Port::C, 0x34);
     set(s, Port::L, 0x12);
     set(s, Port::F, 0xa5);
-    CHECK(s.address() == 0x123456 && s.data() == 0xa5);
+    CHECK(s.data() == 0xa5);
+#if FALKEN_MONITOR_IRQ
+    CHECK(s.address() == 0x3456);
+    const Signal irqs[] = {Signal::IRQ0, Signal::IRQ1, Signal::IRQ2, Signal::IRQ3,
+                           Signal::IRQ4, Signal::IRQ5, Signal::IRQ6, Signal::IRQ7};
+    for (unsigned bit = 0; bit < 8; ++bit)
+    {
+        set(s, Port::L, uint8_t(~(1U << bit)));
+        for (unsigned i = 0; i < 8; ++i)
+        {
+            CHECK(s.asserted(irqs[i]) == (i == bit));
+            CHECK(s.high(irqs[i]) == (i != bit));
+        }
+        CHECK(s.address() == 0x3456); // IRQ levels never become address bits.
+    }
+    set(s, Port::L, 0x12);
+#else
+    CHECK(s.address() == 0x123456);
+#endif
     CHECK(s.asserted(Signal::VALID));
     CHECK(!s.high(Signal::VALID));
     set(s, Port::K, 0x06);
@@ -171,7 +189,19 @@ int main()
     std::memset(screen, ' ', sizeof(screen));
     display.render(v);
     receive(output);
+#if FALKEN_MONITOR_IRQ
+    CHECK(std::string(screen[3], 80).find("A16-A23 not monitored") != std::string::npos);
+    CHECK(std::string(screen[5], 80).find("$3456   0011010001010110") != std::string::npos);
+    CHECK(std::string(screen[7], 80).find("#IRQ0-7  0=0* 1=1- 2=0* 3=0* 4=1- 5=0* 6=0* 7=0*") != std::string::npos);
+    CHECK(std::string(screen[15], 80).find("A0-15=$3456") != std::string::npos);
+    CHECK(output.find("$123456") == std::string::npos);
+#else
     CHECK(output.find("$123456") != std::string::npos);
+    CHECK(std::string(screen[3], 80).find("#IRQ0-#IRQ7 not monitored") != std::string::npos);
+    CHECK(std::string(screen[5], 80).find("000100100011010001010110") != std::string::npos);
+    CHECK(std::string(screen[7], 80) == std::string(80, ' '));
+    CHECK(std::string(screen[15], 80).find("A=$123456") != std::string::npos);
+#endif
     CHECK(output.find("#VALID=1-") != std::string::npos);
     CHECK(output.find("LAST HIGH") != std::string::npos);
     output.clear();
@@ -187,5 +217,19 @@ int main()
     CHECK(output.find("#BUSREQ") == std::string::npos); // Only changed rows sent.
     CHECK(std::string(screen[1], 80).find("external cycle: VALID") != std::string::npos);
     CHECK(std::string(screen[15], 80).find("historical sample") != std::string::npos);
+#if FALKEN_MONITOR_IRQ
+    output.clear();
+    set(v.latest, Port::L, 0xff);
+    display.render(v);
+    receive(output);
+    CHECK(std::string(screen[7], 80).find("0=1- 1=1- 2=1- 3=1- 4=1- 5=1- 6=1- 7=1-") != std::string::npos);
+    CHECK(output.find("$3456") == std::string::npos); // Address/history rows unchanged.
+#endif
+    output.clear();
+    v.have_sample = false;
+    display.render(v);
+    receive(output);
+    for (unsigned row = 4; row < 16; ++row)
+        CHECK(std::string(screen[row], 80) == std::string(80, ' '));
     std::cout << "Falken host tests passed\n";
 }

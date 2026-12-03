@@ -43,8 +43,11 @@ bool Snapshot::asserted(Signal signal) const
 }
 uint32_t Snapshot::address() const
 {
-    return uint32_t(ports[static_cast<uint8_t>(Port::A)]) | (uint32_t(ports[static_cast<uint8_t>(Port::C)]) << 8) |
-           (uint32_t(ports[static_cast<uint8_t>(Port::L)]) << 16);
+    return uint32_t(ports[static_cast<uint8_t>(Port::A)]) | (uint32_t(ports[static_cast<uint8_t>(Port::C)]) << 8)
+#if !FALKEN_MONITOR_IRQ
+           | (uint32_t(ports[static_cast<uint8_t>(Port::L)]) << 16)
+#endif
+        ;
 }
 uint8_t Snapshot::data() const
 {
@@ -186,16 +189,36 @@ void Display::render(const View &v)
     row(2, line);
     FORMAT(line, TEXT("Samples: %lu  Observed edges: %lu"), (unsigned long)v.samples, (unsigned long)v.edges);
     row(3, line);
+#if FALKEN_MONITOR_IRQ
+    row(4, "Harness: IRQ0-IRQ7 + A0-A15; A16-A23 not monitored");
+#else
+    row(4, "Harness: A0-A23; #IRQ0-#IRQ7 not monitored");
+#endif
     if (v.have_sample)
     {
+#if FALKEN_MONITOR_IRQ
+        FORMAT(line, TEXT("ADDRESS  A15............A0"));
+        row(5, line);
+        bits(s.address(), 16, address_bits);
+        FORMAT(line, TEXT("  $%04lX   %s"), (unsigned long)s.address(), address_bits);
+#else
         FORMAT(line, TEXT("ADDRESS  A23................................A0"));
         row(5, line);
         bits(s.address(), 24, address_bits);
         FORMAT(line, TEXT("  $%06lX   %s"), (unsigned long)s.address(), address_bits);
+#endif
         row(6, line);
         bits(s.data(), 8, data_bits);
         FORMAT(line, TEXT("DATA     D7......D0   $%02X   %s  (raw bus levels)"), unsigned(s.data()), data_bits);
         row(7, line);
+#if FALKEN_MONITOR_IRQ
+        FORMAT(line, TEXT("#IRQ0-7  0=%u%c 1=%u%c 2=%u%c 3=%u%c 4=%u%c 5=%u%c 6=%u%c 7=%u%c"),
+               level(s, Signal::IRQ0), active(s, Signal::IRQ0), level(s, Signal::IRQ1), active(s, Signal::IRQ1),
+               level(s, Signal::IRQ2), active(s, Signal::IRQ2), level(s, Signal::IRQ3), active(s, Signal::IRQ3),
+               level(s, Signal::IRQ4), active(s, Signal::IRQ4), level(s, Signal::IRQ5), active(s, Signal::IRQ5),
+               level(s, Signal::IRQ6), active(s, Signal::IRQ6), level(s, Signal::IRQ7), active(s, Signal::IRQ7));
+        row(8, line);
+#endif
         FORMAT(line, TEXT("CONTROL  #VALID=%u%c #RESET=%u%c #HALT=%u%c READY=%u BE=%u SYNC=%u"),
                level(s, Signal::VALID), active(s, Signal::VALID), level(s, Signal::RESET), active(s, Signal::RESET),
                level(s, Signal::HALT), active(s, Signal::HALT), level(s, Signal::READY), level(s, Signal::BE),
@@ -225,7 +248,11 @@ void Display::render(const View &v)
         row(14, line);
         if (v.have_high)
         {
+#if FALKEN_MONITOR_IRQ
+            FORMAT(line, TEXT("LAST HIGH  A0-15=$%04lX D=$%02X R/W=%u #VALID=%u  (historical sample)"),
+#else
             FORMAT(line, TEXT("LAST HIGH  A=$%06lX D=$%02X R/W=%u #VALID=%u  (historical sample)"),
+#endif
                    (unsigned long)v.last_high.address(), unsigned(v.last_high.data()), level(v.last_high, Signal::RW),
                    level(v.last_high, Signal::VALID));
         }
