@@ -22262,7 +22262,7 @@
 				)
 			)
 		)
-		(property "Legend" "LEGEND"
+		(property "Legend" "MIRQ IND"
 			(at 212.09 250.19 0)
 			(hide yes)
 			(show_name no)
