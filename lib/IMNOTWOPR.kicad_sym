@@ -8008,6 +8008,18 @@
 					(type background)
 				)
 			)
+			(polyline
+				(pts
+					(xy 3.175 0) (xy 2.54 0.635) (xy 1.905 0) (xy 2.54 -0.635) (xy 3.175 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
 			(text "${REFERENCE}"
 				(at 0 0 0)
 				(effects
@@ -8224,6 +8236,18 @@
 				)
 				(fill
 					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.175 0) (xy 2.54 0.635) (xy 1.905 0) (xy 2.54 -0.635) (xy 3.175 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
 				)
 			)
 			(text "${REFERENCE}"
@@ -8444,6 +8468,18 @@
 					(type background)
 				)
 			)
+			(polyline
+				(pts
+					(xy 3.175 0) (xy 2.54 0.635) (xy 1.905 0) (xy 2.54 -0.635) (xy 3.175 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
 			(text "${REFERENCE}"
 				(at 0 0 0)
 				(effects
@@ -8660,6 +8696,18 @@
 				)
 				(fill
 					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.175 0) (xy 2.54 0.635) (xy 1.905 0) (xy 2.54 -0.635) (xy 3.175 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
 				)
 			)
 			(text "${REFERENCE}"
@@ -9069,7 +9117,7 @@
 		)
 		(symbol "74x04_1_1"
 			(text "${REFERENCE}"
-				(at 0 0 0)
+				(at -1.27 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -9129,7 +9177,7 @@
 		)
 		(symbol "74x04_2_1"
 			(text "${REFERENCE}"
-				(at 0 0 0)
+				(at -1.27 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -9189,7 +9237,7 @@
 		)
 		(symbol "74x04_3_1"
 			(text "${REFERENCE}"
-				(at 0 0 0)
+				(at -1.27 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -9249,7 +9297,7 @@
 		)
 		(symbol "74x04_4_1"
 			(text "${REFERENCE}"
-				(at 0 0 0)
+				(at -1.27 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -9309,7 +9357,7 @@
 		)
 		(symbol "74x04_5_1"
 			(text "${REFERENCE}"
-				(at 0 0 0)
+				(at -1.27 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -9369,7 +9417,7 @@
 		)
 		(symbol "74x04_6_1"
 			(text "${REFERENCE}"
-				(at 0 0 0)
+				(at -1.27 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
