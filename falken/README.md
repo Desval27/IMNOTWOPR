@@ -2,8 +2,7 @@
 
 Falken is an IMNOTWOPR bus analyzer for the **Arduino Mega 2560 Rev3 / ATmega2560,
 16 MHz, 5 V**. It is a companion subproject to [Lightman](../lightman/README.md),
-intended for manual clock pulses and the CLX slow test clock. "Mega250" is
-interpreted as Mega 2560; verify the board and MCU markings before wiring.
+intended for manual clock pulses and the CLX slow test clock. 
 
 The initial implementation is **read-only**, with 64 direct sense inputs and an
 80-column by 24-row VT100 dashboard. It builds as ordinary C++11 with avr-libc
